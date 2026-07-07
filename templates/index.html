@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgriSense-IoT: Intelligent Irrigation and Crop Monitoring Platform for precision agriculture in Bengaluru, Karnataka.">
+    <title>AgriSense-IoT | Smart Irrigation Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Animated Background Particles -->
+<div class="particles" aria-hidden="true">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+</div>
+
+<!-- Navigation Bar -->
+<nav class="navbar" id="navbar">
+    <div class="nav-brand">
+        <i class="fas fa-seedling"></i>
+        <span>AgriSense-IoT</span>
+    </div>
+    <div class="nav-links">
+        <a href="#sensors">Sensors</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#ai-section">AI Engine</a>
+        <a href="#charts">Charts</a>
+    </div>
+    <div class="nav-status">
+        <div class="status-dot"></div>
+        <span>Live</span>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero-section">
+    <div class="hero-badge">
+        <i class="fas fa-satellite-dish"></i>
+        <span>Real-time IoT Monitoring</span>
+    </div>
+    <h1>🌱 AgriSense-IoT</h1>
+    <p class="hero-subtitle">Intelligent Irrigation and Crop Monitoring Platform</p>
+    <div class="hero-location">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Bengaluru, Karnataka</span>
+    </div>
+    <div class="last-updated-bar">
+        <i class="fas fa-clock"></i>
+        <span id="time"></span>
+    </div>
+</header>
+
+<!-- Sensor Data Section -->
+<section class="section" id="sensors">
+    <div class="section-header">
+        <div class="section-icon"><i class="fas fa-broadcast-tower"></i></div>
+        <h2>Live Sensor Data</h2>
+        <p class="section-desc">Real-time readings from field-deployed IoT sensors</p>
+    </div>
+    <div class="container">
+
+        <div class="card" id="card-temp">
+            <div class="card-icon temp-icon"><i class="fas fa-thermometer-half"></i></div>
+            <h3>Temperature</h3>
+            <p id="temperature"></p>
+            <div class="card-glow temp-glow"></div>
+        </div>
+
+        <div class="card" id="card-humidity">
+            <div class="card-icon humidity-icon"><i class="fas fa-tint"></i></div>
+            <h3>Humidity</h3>
+            <p id="humidity"></p>
+            <div class="card-glow humidity-glow"></div>
+        </div>
+
+        <div class="card" id="card-soil">
+            <div class="card-icon soil-icon"><i class="fas fa-mountain"></i></div>
+            <h3>Soil Moisture</h3>
+            <p id="soil"></p>
+            <div class="card-glow soil-glow"></div>
+        </div>
+
+        <div class="card" id="card-flow">
+            <div class="card-icon flow-icon"><i class="fas fa-water"></i></div>
+            <h3>Flow Rate</h3>
+            <p id="flow"></p>
+            <div class="card-glow flow-glow"></div>
+        </div>
+
+        <div class="card" id="card-pump">
+            <div class="card-icon pump-icon"><i class="fas fa-plug"></i></div>
+            <h3>Pump Status</h3>
+            <p id="pump"></p>
+            <div class="card-glow pump-glow"></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Smart Analytics Section -->
+<section class="section" id="analytics">
+    <div class="section-header">
+        <div class="section-icon"><i class="fas fa-chart-line"></i></div>
+        <h2>Smart Analytics</h2>
+        <p class="section-desc">Computed insights from sensor fusion and weather data</p>
+    </div>
+    <div class="container">
+
+        <div class="card analytics-card">
+            <div class="card-icon et-icon"><i class="fas fa-sun"></i></div>
+            <h3>Evapotranspiration</h3>
+            <p id="et"></p>
+        </div>
+
+        <div class="card analytics-card">
+            <div class="card-icon ttd-icon"><i class="fas fa-hourglass-half"></i></div>
+            <h3>Time to Dry (TTD)</h3>
+            <p id="ttd"></p>
+        </div>
+
+        <div class="card analytics-card">
+            <div class="card-icon weather-icon"><i class="fas fa-cloud-sun"></i></div>
+            <h3>Weather</h3>
+            <p id="weather"></p>
+        </div>
+
+        <div class="card analytics-card">
+            <div class="card-icon rain-icon"><i class="fas fa-cloud-rain"></i></div>
+            <h3>Rain Probability</h3>
+            <p id="rain"></p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Recommendation Section -->
+<section class="section" id="recommendation-section">
+    <div class="section-header">
+        <div class="section-icon"><i class="fas fa-lightbulb"></i></div>
+        <h2>Irrigation Recommendation</h2>
+        <p class="section-desc">AI-powered decision based on current field conditions</p>
+    </div>
+    <div class="recommendation">
+        <div class="rec-icon"><i class="fas fa-leaf"></i></div>
+        <p id="recommendation"></p>
+    </div>
+</section>
+
+<!-- AI Agronomist Section -->
+<section class="section" id="ai-section">
+    <div class="section-header">
+        <div class="section-icon"><i class="fas fa-robot"></i></div>
+        <h2>🧠 AgriSense AI Agronomist</h2>
+        <p class="section-desc">Get expert-level crop recommendations powered by AWS Bedrock</p>
+    </div>
+    <div class="recommendation ai-panel">
+        <div class="ai-form">
+            <div class="form-group">
+                <label><i class="fas fa-seedling"></i> Crop</label>
+                <select id="crop">
+                    <option>Tomato</option>
+                    <option>Potato</option>
+                    <option>Rice</option>
+                    <option>Wheat</option>
+                    <option>Maize</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-leaf"></i> Growth Stage</label>
+                <select id="stage">
+                    <option>Seedling</option>
+                    <option>Vegetative</option>
+                    <option>Flowering</option>
+                    <option>Fruiting</option>
+                </select>
+            </div>
+            <button onclick="generateAI()" id="ai-generate-btn">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                Generate AI Recommendation
+            </button>
+        </div>
+        <div class="ai-response-box" id="aiResponse">
+            <div class="ai-placeholder">
+                <i class="fas fa-robot"></i>
+                <span>Waiting for recommendation...</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Decision Engine Section -->
+<section class="section" id="decision-engine">
+    <div class="section-header">
+        <div class="section-icon"><i class="fas fa-cogs"></i></div>
+        <h2>Decision Engine</h2>
+        <p class="section-desc">Rule-based irrigation decision logic</p>
+    </div>
+    <div class="recommendation decision-panel">
+        <div class="decision-rules">
+            <div class="rule-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Soil Moisture &gt; 35%</span>
+            </div>
+            <div class="rule-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Rain Probability &lt; 70%</span>
+            </div>
+            <div class="rule-item">
+                <i class="fas fa-check-circle"></i>
+                <span>TTD &gt; 6 hours</span>
+            </div>
+        </div>
+        <div class="decision-result">
+            <i class="fas fa-shield-halved"></i>
+            <span>Decision: NO IRRIGATION REQUIRED</span>
+        </div>
+    </div>
+</section>
+
+<!-- Analytics Charts Section -->
+<section class="section" id="charts">
+    <div class="section-header">
+        <div class="section-icon"><i class="fas fa-chart-area"></i></div>
+        <h2>Analytics Charts</h2>
+        <p class="section-desc">Historical sensor data visualization</p>
+    </div>
+    <div class="chart-container">
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <i class="fas fa-temperature-high"></i>
+                <h3>Temperature History</h3>
+            </div>
+            <canvas id="tempChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <i class="fas fa-mountain"></i>
+                <h3>Soil Moisture History</h3>
+            </div>
+            <canvas id="soilChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <i class="fas fa-water"></i>
+                <h3>Water Usage History</h3>
+            </div>
+            <canvas id="flowChart"></canvas>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <i class="fas fa-seedling"></i>
+            <span>AgriSense-IoT</span>
+        </div>
+        <p>Precision Agriculture &bull; Smart Irrigation &bull; Bengaluru, Karnataka</p>
+        <p class="footer-copy">&copy; 2026 AgriSense-IoT. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
